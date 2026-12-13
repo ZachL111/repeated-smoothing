@@ -1,0 +1,20 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Sift.lean
+'P11.select_sift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Budget.lean
+'P11.switch_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P11.coarse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P11.weak_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MomentChoice.lean
+'P11.rectangle_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P11.both_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P11.rectangle_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P11.moment_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Iteration.lean
+'P11.density_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All selected deductions checked.
