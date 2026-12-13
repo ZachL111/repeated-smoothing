@@ -81,20 +81,20 @@ Kelley and Meka \cite{KM} obtained an estimate of this form with exponent
 improved the exponent to \(1/9\). Raghavan \cite[Theorem~1.4]{R}
 proved the upper bound
 \[
- N\exp\left(-c\left(\frac{\log N}{\log\log N}\right)^{1/6}\right)
+ N\exp\left(-c_{\rm R}\left(\frac{\log N}{\log\log N}\right)^{1/6}\right)
 \]
 by iterating the sift. Our starting point is the localized moment argument
 of \cite[\S4]{R}. Theorem~\ref{thm:main} leaves open the endpoint
 \(1/4\) and a gap to constructions of size
-\(N\exp(-O(\sqrt{\log N}))\), such as those in \cite{ER}.
+\(N\exp(-O(\sqrt{\log N}))\), as in Behrend's construction \cite{Be} and the later work of Elsholtz and Roth \cite{ER}.
 
 
 \subsection*{How the exponent arises}
 Let \(L\) be comparable to the logarithm of the reciprocal of the
-initial density. A density increment of logarithmic size \(g\) multiplies
-the current relative density by \(e^g\). The key estimate, Proposition~\ref{prop:increment},
+initial density. A density increment of logarithmic size \(\mathfrak{g}\) multiplies
+the current relative density by \(e^{\mathfrak{g}}\). The key estimate, Proposition~\ref{prop:increment},
 gives such an increment at an added rank of
-\(O_\tau(gL^{2+4\tau})\) for any fixed \(0<\tau<1/10\).
+\(O_\tau(\mathfrak{g}L^{2+4\tau})\) for any fixed \(0<\tau<1/10\).
 The gain is bounded below by a positive constant. All gains sum to
 \(O(L)\), so the final rank is \(O_\tau(L^{3+4\tau})\).
 The logarithm of the reciprocal radius costs another
@@ -119,7 +119,7 @@ The weighted sift in Lemma~\ref{lem:sift} gives two ways to reduce
 the gap \(a-v\). The better choice depends on the cost of concentrating
 the new distribution. Inequality~\eqref{eq:15} shows that if neither
 choice works at any of a range of moments, a sequence of normalized logarithmic
-moment deficits must grow too quickly. The strict inequality \(2^B>B+1\) for \(B>1\)
+moment deficits must grow too quickly. The strict inequality \(2^\vartheta>\vartheta+1\) for \(\vartheta>1\)
 supplies the margin in this argument.
 
 Second, \(v\) may initially be bounded while \(a\) is as large
@@ -178,9 +178,9 @@ A regular Bohr set satisfies \(\big||V_{1+u}|/|V|-1\big|\le100d|u|\) for
 in \([t/2,t]\). Such dilates exist for \(0<t\le1\). Indeed it suffices to prove this for
 \(t=1\). The increasing function \(s\mapsto\log |V_{\exp s}|\) on \([-\log2,0]\) has
 total variation at most \(d\log8\). If regularity fails at each \(s\in[-0.6,-0.1]\), a
-witnessing \(u\) gives a change of at least \(48d|h|\) between \(s\) and \(s+h\), where
-\(h=\log(1+u)\). This follows from \(\log(1+x)\ge x/2\) and \(-\log(1-x)\ge x\) on their
-relevant unit intervals. Open intervals of length \(2|h|\) centered at \(s+h/2\) cover
+witnessing \(u\) gives a change of at least \(48d|\Delta s|\) between \(s\) and \(s+\Delta s\), where
+\(\Delta s=\log(1+u)\). This follows from \(\log(1+x)\ge x/2\) and \(-\log(1-x)\ge x\) on their
+relevant unit intervals. Open intervals of length \(2|\Delta s|\) centered at \(s+\Delta s/2\) cover
 the segment and lie in the domain. From a finite subcover select longest remaining
 intervals successively, removing intersecting ones at each choice. The intervals
 selected are disjoint and their triples cover the segment. Their total length is at most
@@ -192,6 +192,8 @@ For regular \(V\) and \(z\in V_u\), \(0<u\le1/(100d)\),
  \|\mu_V(\cdot+z)-\mu_V\|_1\le200du
 \end{equation}
 by containment of both supports in \(V_{1+u}\).
+Every use below of the regularity estimate for a rank \(d\) host has
+\(|u|\le 1/(100d)\).
 
 We record the local spectrum argument in the form needed below. For related local
 estimates see Sanders \cite[\S4]{S}.
@@ -199,31 +201,31 @@ estimates see Sanders \cite[\S4]{S}.
 \begin{lemma}[Local spectrum]\label{lem:local}
 Suppose \(V\) is regular of rank \(d\) and radius \(r\), and \(q\) is a density
 supported on \(V_{1+1/(200d)}\) with \(q(x)/M\le e^m/|V|\), \(m\ge1\). For
-\(0<\delta,\nu\le1\), there is a regular \(C\) of rank at most \(d+O(R)\) and radius
-between \(c r\nu/(d^2R)\) and \(r\), where \(R=\delta^{-2}m\), \(c>0\) absolute, such that
+\(0<\delta,\nu\le1\), there is a regular \(C\) of rank at most \(d+O(R_{\rm sp})\) and radius
+between \(c_{\rm sp} r\nu/(d^2R_{\rm sp})\) and \(r\), where \(R_{\rm sp}=\delta^{-2}m\), \(c_{\rm sp}>0\) absolute, such that
 \begin{equation}\label{eq:4}
  |1-\chi(x)|\le\nu\qquad (x\in C,\ |\widehat q(\chi)|\ge\delta).
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Put \(\ell=\lceil64R\rceil\), \(U\prec_{1/(200d\ell)}V\), \(W=V_{1+1/(100d)}\), and
-\(P=\mu_W*\mu_U^{*\ell}\). On the support of \(q\) we have \(P=1/\beta_W\ge e^{-m}q/2\).
-Let \(Q=\{|\widehat{\mu_U}|\ge1/2\}\) and choose a maximal collection of the desired
+Put \(\ell=\lceil64R_{\rm sp}\rceil\), \(U\prec_{1/(200d\ell)}V\), \(V^{\sharp}=V_{1+1/(100d)}\), and
+\(\Pi=\mu_{V^{\sharp}}*\mu_U^{*\ell}\). On the support of \(q\) we have \(\Pi=1/\beta_{V^{\sharp}}\ge e^{-m}q/2\).
+Let \(\mathcal{Q}=\{|\widehat{\mu_U}|\ge1/2\}\) and choose a maximal collection of the desired
 characters such that no nonempty product of distinct members with exponents \(\pm1\)
-lies in \(Q\). If there are at least \(\ell\) members, take \(\ell\) of them and phases
-\(a_\chi\) so \(\mathbb E_{x\sim q}\Re(a_\chi\chi(x))\ge\delta\). With \(t=\delta/2\)
-set \(T(x)=\prod_\chi(1+t\Re(a_\chi\chi(x)))\). The nonconstant terms give \(\mathbb E
-PT\le1+2^{-\ell}(1+t)^\ell\le2\). Conversely by nonnegativity, Jensen, and
+lies in \(\mathcal{Q}\). If there are at least \(\ell\) members, take \(\ell\) of them and phases
+\(a_\chi\) so \(\mathbb E_{x\sim q}\Re(a_\chi\chi(x))\ge\delta\). With \(\lambda_{\rm sp}=\delta/2\)
+set \(\mathcal{T}(x)=\prod_\chi(1+\lambda_{\rm sp}\Re(a_\chi\chi(x)))\). The nonconstant terms give \(\mathbb E
+\Pi \mathcal{T}\le1+2^{-\ell}(1+\lambda_{\rm sp})^\ell\le2\). Conversely by nonnegativity, Jensen, and
 \(\log(1+x)\ge x-x^2\) for \(|x|\le1/2\),
 \[
- \mathbb E PT\ge \tfrac12 e^{-m}\mathbb E_{x\sim q}T(x)
+ \mathbb E \Pi \mathcal{T}\ge \tfrac12 e^{-m}\mathbb E_{x\sim q}\mathcal{T}(x)
  \ge\tfrac12 \exp(-m+\ell\delta^2/4)>2 .
 \]
-Thus fewer than \(\ell\) members suffice. Every desired character is a member of \(Q\)
+Thus fewer than \(\ell\) members suffice. Every desired character is a member of \(\mathcal{Q}\)
 times a signed product of the selected characters by maximality and the symmetry of
-\(Q\). On \(U_{\nu/(800d)}\), \eqref{eq:3} gives error at most \(\nu/2\) for characters
-in \(Q\). Indeed for such a character
+\(\mathcal{Q}\). On \(U_{\nu/(800d)}\), \eqref{eq:3} gives error at most \(\nu/2\) for characters
+in \(\mathcal{Q}\). Indeed for such a character
 \[
  |1-\chi(x)|\,|\widehat{\mu_U}(\chi)|
  \le \|\mu_U(\cdot+x)-\mu_U\|_1\le\nu/4.
@@ -240,30 +242,30 @@ Section~\ref{sec:3}.
 
 We use a large parameter \(L\). Set \(\omega=(10^4dL^2)^{-1}\). A density \(q\) at a
 regular host \(V\) of rank \(d\) has \emph{point cost} \(m\ge1\) and integer index
-\(j\ge0\) if
+\(\iota\ge0\) if
 \begin{equation}\label{eq:5}
- \operatorname{supp}q\subset V_{1+j\omega},\qquad q(x)/M\le e^m/|V|.
+ \operatorname{supp}q\subset V_{1+\iota\omega},\qquad q(x)/M\le e^m/|V|.
 \end{equation}
 The point cost is an upper bound and can always be enlarged.
-All uses have \(0\le j\le L\), and thus \(|V_{1+(j+1)\omega}|\le 2|V|\). The index
+All uses have \(0\le \iota\le L\), and thus \(|V_{1+(\iota+1)\omega}|\le 2|V|\). The index
 increases by one for a new draw in a sift. On changing to a new regular host containing
 the support, we may start the index at zero. This rank \(d\) stays fixed during the
 calculations within one density increment.
 
 Let \(0<\beta\le1\). Take two subdensities \(f,h\) with \(\beta f\le e^a,\ \beta h\le
-e^u\), and suppose
+e^{a_h}\), and suppose
 \[
- J=\beta(f\circ h),\qquad \mathbb E_{z\sim q} J(z)=\beta\mathbb E (f*q)h\ge e^b .
+ \mathcal{J}=\beta(f\circ h),\qquad \mathbb E_{z\sim q} \mathcal{J}(z)=\beta\mathbb E (f*q)h\ge e^b .
 \]
-Let \(V_*\prec_\omega V,\ V_+=V_{1+(j+1)\omega}\), and \(\rho=\mu_{V_*}\circ\mu_{V_+}\).
+Let \(V_*\prec_\omega V,\ V_+=V_{1+(\iota+1)\omega}\), and \(\rho=\mu_{V_*}\circ\mu_{V_+}\).
 At every point of the support of \(q\), the law of \(\rho\) has probability \(1/|V_+|\),
 since \(z+V_*\subset V_+\). Thus \(q\le2e^m\rho\). For integers \(p\ge0\) put
 \[
- M_p=\mathbb E\rho J^p,\quad M_0=1,\quad A_p=pb-\log M_p,\quad
+ M_p=\mathbb E\rho \mathcal{J}^p,\quad M_0=1,\quad A_p=pb-\log M_p,\quad
  \Delta_p=A_p-A_{p-1}\quad(p\ge1).
 \]
 H\"older gives concavity of \(A_p\). For \(p\ge1\), Jensen under
-\(q\) gives \(e^{pb}\le\mathbb E qJ^p\le2e^m M_p\).
+\(q\) gives \(e^{pb}\le\mathbb E q\mathcal{J}^p\le2e^m M_p\).
 In particular \(M_p>0\) and \(\Delta_p\le A_p/p\). Thus
 \begin{equation}\label{eq:6}
  A_0=0,\qquad A_p\le m+\log2,\qquad
@@ -275,23 +277,23 @@ For any integer \(p\ge1\) there are densities \(X,Y\) supported on \(V_*,V_+\) w
 respective point costs
 \begin{equation}\label{eq:7}
  m_X=\log4+A_p+p(a-b),\qquad
- m_Y=\log4+A_p+p(u-b)
+ m_Y=\log4+A_p+p(a_h-b)
 \end{equation}
-relative to \(V_*,V\), the latter with index \(j+1\). They satisfy
+relative to \(V_*,V\), the latter with index \(\iota+1\). They satisfy
 \begin{equation}\label{eq:8}
  \beta\mathbb E (f*Y)(h*X)\ge \tfrac14\exp(b-\Delta_p).
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Draw \(p\) independent uniform shifts \(t_i\). On \(V_*,V_+\) weight the uniform laws by
-the products of \(\beta f(x+t_i)e^{-a}\) and \(\beta h(y+t_i)e^{-u}\), respectively, and
+Draw \(p\) independent uniform shifts \(\zeta_i\). On \(V_*,V_+\) weight the uniform laws by
+the products of \(\beta f(x+\zeta_i)e^{-a}\) and \(\beta h(y+\zeta_i)e^{-a_h}\), respectively, and
 write \(u_1,u_2\) for their masses. For a single shift the mean product at \(x,y\) is
-\(\beta J(y-x)e^{-a-u}\). Hence
+\(\beta \mathcal{J}(y-x)e^{-a-a_h}\). Hence
 \[
- \mathbb E u_1u_2=(\beta e^{-a-u})^p M_p,\quad
+ \mathbb E u_1u_2=(\beta e^{-a-a_h})^p M_p,\quad
  \mathbb E u_1\le(\beta e^{-a})^p,\quad
- \mathbb E u_2\le(\beta e^{-u})^p .
+ \mathbb E u_2\le(\beta e^{-a_h})^p .
 \]
 Tilt the law of the shifts by \(u_1u_2/\mathbb E u_1u_2\), then normalize the two
 weighted laws and draw \(x,y\) independently conditional on the shifts. Write \(\mathbb
@@ -302,21 +304,21 @@ The two mass estimates give
  \frac{\mathbb E u_2}{\mathbb E u_1u_2}\le\frac{e^{pa}}{M_p},
  \qquad
  \mathbb E_*\frac1{u_2}\le
- \frac{\mathbb E u_1}{\mathbb E u_1u_2}\le\frac{e^{pu}}{M_p}.
+ \frac{\mathbb E u_1}{\mathbb E u_1u_2}\le\frac{e^{pa_h}}{M_p}.
 \]
 Here the tilted law is supported on \(u_1u_2>0\). The unconditional pair law is the
-original product law tilted by \(J(y-x)^p/M_p\). Thus the conditional pair average of
-\(1/J(y-x)\) has expectation at most \(M_{p-1}/M_p\), including at \(p=1\) since zero
+original product law tilted by \(\mathcal{J}(y-x)^p/M_p\). Thus the conditional pair average of
+\(1/\mathcal{J}(y-x)\) has expectation at most \(M_{p-1}/M_p\), including at \(p=1\) since zero
 values have zero tilted mass. Markov and the union bound give shifts for which all three
 quantities are at most four times these bounds. The unnormalized weights are at most
 one, so the first normalized
 law has point probabilities at most \(4e^{pa}/(M_p|V_*|)\).
-The other has point probabilities at most \(4e^{pu}/(M_p|V_+|)\),
+The other has point probabilities at most \(4e^{pa_h}/(M_p|V_+|)\),
 where \(|V_+|\ge|V|\). This gives \eqref{eq:7}. The stated costs are at least \(\log4\)
-since \(J\le\min(e^a,e^u)\). Finally Jensen for the reciprocal gives
+since \(\mathcal{J}\le\min(e^a,e^{a_h})\). Finally Jensen for the reciprocal gives
 \[
  \beta\mathbb E_z(f*Y)(z)(h*X)(z)
- =\mathbb E_{x\sim X,y\sim Y}J(y-x)
+ =\mathbb E_{x\sim X,y\sim Y}\mathcal{J}(y-x)
  \ge M_p/(4M_{p-1}),
 \]
 using \((z-x)-(z-y)=y-x\). This proves \eqref{eq:8}.
@@ -360,7 +362,7 @@ bounded above. Also \(b-v\le\min(b,t)\).
 \begin{lemma}[High energy]\label{lem:high}
 Fix \(0<\kappa,\eta,\tau<1/4\) and \(C_1\ge1\). For sufficiently large \(L\), let \(f\)
 be a subdensity with \(\beta f\le e^a\), \(0<\beta\le1\), \(a\le C_1 L\). Let the law
-\(q\) satisfy \eqref{eq:5} at a regular host \(V\) with \(j\le L/2\) and point cost
+\(q\) satisfy \eqref{eq:5} at a regular host \(V\) with \(\iota\le L/2\) and point cost
 \(L^2\le m\le L^6\). Suppose
 \[
  v=\log(\beta\|f*q\|_2^2)\ge\kappa a,\qquad v\ge v_{\rm high}
@@ -379,13 +381,13 @@ Constants in this lemma may depend on the four fixed parameters.
 
 \begin{proof}
 Use subscripts \(\mathrm{in}\) for the input and let \(f,q,a,\beta,m,v,V\) vary. With
-\(g=f*q,\ t=a-v\ge0\), maintain, for every density \(K\),
+\(g=f*q,\ t=a-v\ge0\), maintain, for every density \(\theta\),
 \begin{equation}\label{eq:11}
- \beta\|f*K\|_2^2\le\beta_{\rm in}\|f_{\rm in}*K\|_2^2 .
+ \beta\|f*\theta\|_2^2\le\beta_{\rm in}\|f_{\rm in}*\theta\|_2^2 .
 \end{equation}
 We shall keep \(v\ge(1-\eta/2)v_{\rm in}\). The number of transitions will be \(O(\log
 L)\), and every point cost will be bounded by a fixed power of \(L\). Until the bounds
-are justified one may stop at the first prefix reaching \(j>L\) or \(m>L^{10}\).
+are justified one may stop at the first prefix reaching \(\iota>L\) or \(m>L^{10}\).
 
 \stephead{Exits}
 Fix a large constant \(T\). If \(t\le T\), apply Lemma~\ref{lem:local} to \(q\) with
@@ -408,7 +410,7 @@ Again \eqref{eq:11} suffices, with no added rank.
 \stephead{A step}
 When \(t>T\) and \(v\) is as above, apply \eqref{eq:9} with \(\eta_0=1/2,\ B_0=1\),
 since the part below this threshold contributes at most \(e\). Use Lemma~\ref{lem:sift}
-on \(f,h\) with \(u=\log H\). Consider the following alternatives from its output.
+on \(f,h\) with \(a_h=\log H\). Consider the following alternatives from its output.
 \begin{equation}\label{eq:12}
  \begin{array}{c|ccccc}
  &f'&q'&\beta'&a'& V'\\ \hline
@@ -418,10 +420,10 @@ on \(f,h\) with \(u=\log H\). Consider the following alternatives from its outpu
 \end{equation}
 Both preserve \eqref{eq:11}. For the first alternative \(D\ge1\) and
 \(\beta'\|h\|_\infty=H/D^2=\exp(2b-\log H)\).
-Moreover \(h\le D(f*q)\), so for every density \(K\),
+Moreover \(h\le D(f*q)\), so for every density \(\theta\),
 \[
- \frac{\beta}{D^2}\|h*K\|_2^2
- \le \beta\|f*q*K\|_2^2\le \beta\|f*K\|_2^2.
+ \frac{\beta}{D^2}\|h*\theta\|_2^2
+ \le \beta\|f*q*\theta\|_2^2\le \beta\|f*\theta\|_2^2.
 \]
 This is why we divide the scale by \(D^2\).
 In the second alternative the two sides of \eqref{eq:11} are unchanged. Write
@@ -461,14 +463,14 @@ L)\) steps suffice. At the end \(m\le m_{\rm in}(\log L)^{O_{\kappa,\eta}(1)}\),
 same holds on all prefixes up to this point.
 
 \stephead{A choice by consecutive moments}
-For the remaining part put \(B=1+\tau\), \(\lambda=t/a\). We keep \(\lambda<G\). At
+For the remaining part put \(\vartheta=1+\tau\), \(\lambda=t/a\). We keep \(\lambda<G\). At
 \(t=0\) take the first exit. For \(t>0\) use
 \[
- W(\lambda)=(1/\lambda-1/G)^B,\qquad
- \Psi=m/W(\lambda),\qquad u=\lambda/G.
+ W(\lambda)=(1/\lambda-1/G)^\vartheta,\qquad
+ \Psi=m/W(\lambda),\qquad \varrho=\lambda/G.
 \]
 Set \(\Psi=0\) at \(t=0\). Assume \(t>T\) and the second exit does not apply, so
-\(m>\eta a/100\). We claim that for a fixed \(0<c<1/8\) depending only on \(B\) some
+\(m>\eta a/100\). We claim that for a fixed \(0<c<1/8\) depending only on \(\vartheta\) some
 integer \(p\) in Lemma~\ref{lem:sift} and one of the two choices satisfy
 \begin{equation}\label{eq:14}
  \lambda_i<G,\qquad m_i/W(\lambda_i)\le (1-c)\Psi .
@@ -477,81 +479,81 @@ Here \(\lambda_i=t_i/a_i\), and the actual budgets in \eqref{eq:7} are used. We 
 \(a_X\ge v-w\ge(1-2G)a\), since \(w\le t\). Also \(a_Y=a\). For a fixed side, the two
 requirements in \eqref{eq:14} are equivalent to
 \[
- \lambda_i/\lambda\le R_u(m_i/m),\qquad
- R_u(x)=\frac{1}{u+(1-u)(x/(1-c))^{1/B}}.
+ \lambda_i/\lambda\le R_\varrho(m_i/m),\qquad
+ R_\varrho(x)=\frac{1}{\varrho+(1-\varrho)(x/(1-c))^{1/\vartheta}}.
 \]
 This function is positive, decreasing and convex for \(x>0\) by composition of the
 convex decreasing reciprocal with a concave positive function.
 
 Set \(h_0=t/(2m)\le 50G/\eta,\ z_p=p h_0\), and
 \[
- H_p=A_p/m+(1+2w/t)z_p+(\log4)/m .
+ \mathcal{H}_p=A_p/m+(1+2w/t)z_p+(\log4)/m .
 \]
-Here \(H_p\) is a normalized moment budget, distinct from the
-shell parameter \(H\) in \eqref{eq:9}. We have \(H_0=(\log4)/m\).
+Here \(\mathcal{H}_p\) is a normalized moment budget, distinct from the
+shell parameter \(H\) in \eqref{eq:9}. We have \(\mathcal{H}_0=(\log4)/m\).
 For \(p\ge1\), \eqref{eq:7} and \eqref{eq:9} give
 \[
  m_X+m_Y=2(\log4+A_p)+p(a+\log H-2b)
- \le 2(\log4+A_p)+p(t+w)\le 2mH_p .
+ \le 2(\log4+A_p)+p(t+w)\le 2m\mathcal{H}_p .
 \]
 Suppose both choices fail at moment \(p\). Then
-\(t_i/t>(a_i/a)R_u(m_i/m)\) for \(i=X,Y\).
-Using \eqref{eq:13}, convexity of \(R_u\) and its monotonicity gives
+\(t_i/t>(a_i/a)R_\varrho(m_i/m)\) for \(i=X,Y\).
+Using \eqref{eq:13}, convexity of \(R_\varrho\) and its monotonicity gives
 \begin{equation}\label{eq:15}
  \begin{aligned}
- \frac{H_p-H_{p-1}}{h_0}
+ \frac{\mathcal{H}_p-\mathcal{H}_{p-1}}{h_0}
  &=1+2w/t+2\Delta_p/t\ge (t_X+t_Y)/t\\
- &> R_u(m_Y/m)+(a_X/a)R_u(m_X/m)\\
- &\ge(2-4G)R_u(H_p).
+ &> R_\varrho(m_Y/m)+(a_X/a)R_\varrho(m_X/m)\\
+ &\ge(2-4G)R_\varrho(\mathcal{H}_p).
  \end{aligned}
 \end{equation}
 This is a discrete inequality, with no smoothness assumption on the moments.
 
-Put \(K=2^B,\ \Lambda=K/(B+1)-1>0\). The positivity follows since \(2^B>B+1\) for
-\(B>1\). Suppose \eqref{eq:15} holds for all \(1\le p\le
-P=\lfloor(K-1-\Lambda/3)/h_0\rfloor\). By \eqref{eq:6},
+Put \(\Xi=2^\vartheta,\ \Lambda=\Xi/(\vartheta+1)-1>0\). The positivity follows since \(2^\vartheta>\vartheta+1\) for
+\(\vartheta>1\). Suppose \eqref{eq:15} holds for all \(1\le p\le
+p_{\max}=\lfloor(\Xi-1-\Lambda/3)/h_0\rfloor\). By \eqref{eq:6},
 \[
- H_p\le1+(\log8)/m+(1+2w/t)z_p<K
+ \mathcal{H}_p\le1+(\log8)/m+(1+2w/t)z_p<\Xi
 \]
 on this range when \(T\) is sufficiently large, since \(m>\eta a/100\) and
 \(w/t\ll\log(2+t)/t\). Write
 \[
- \psi_u(x)=\frac{u+(1-u)(x/(1-c))^{1/B}}{2-4G},\qquad
- I_u(x)=\int_0^x\psi_u(y)\,dy.
+ \psi_\varrho(x)=\frac{\varrho+(1-\varrho)(x/(1-c))^{1/\vartheta}}{2-4G},\qquad
+ I_\varrho(x)=\int_0^x\psi_\varrho(y)\,dy.
 \]
-Put \(d_p=H_p-H_{p-1}\) and \(s_p=\psi_u(H_p)\). By \eqref{eq:15}, \(d_p>0\) and
-\(h_0<s_pd_p\). If \(d_p\le\sqrt{h_0}\), monotonicity gives
+Put \(\delta_p=\mathcal{H}_p-\mathcal{H}_{p-1}\) and \(\sigma_p=\psi_\varrho(\mathcal{H}_p)\). By \eqref{eq:15}, \(\delta_p>0\) and
+\(h_0<\sigma_p\delta_p\). If \(\delta_p\le\sqrt{h_0}\), monotonicity gives
 \[
- h_0\le I_u(H_p)-I_u(H_{p-1})+\sqrt{h_0}(s_p-s_{p-1}).
+ h_0\le I_\varrho(\mathcal{H}_p)-I_\varrho(\mathcal{H}_{p-1})+\sqrt{h_0}(\sigma_p-\sigma_{p-1}).
 \]
-For larger increments use \(h_0\le\sqrt{h_0}\,d_p\). All these differences are
+For larger increments use \(h_0\le\sqrt{h_0}\,\delta_p\). All these differences are
 nonnegative, so summing gives
 \[
- P h_0\le I_u(K)+\sqrt{h_0}\bigl(\psi_u(K)+K\bigr).
+ p_{\max} h_0\le I_\varrho(\Xi)+\sqrt{h_0}\bigl(\psi_\varrho(\Xi)+\Xi\bigr).
 \]
 At \(c=G=0\) the integral equals
 \[
- (K/2)\bigl(u+(1-u)2B/(B+1)\bigr)\le K B/(B+1)=K-1-\Lambda .
+ (\Xi/2)\bigl(\varrho+(1-\varrho)2\vartheta/(\vartheta+1)\bigr)\le \Xi \vartheta/(\vartheta+1)=\Xi-1-\Lambda .
 \]
-The margin \(\Lambda\) is independent of \(u\).
-By continuity on the compact interval \(0\le u\le1\), choose
-\(c>0\) sufficiently small in terms of \(B\), and then \(L\)
-large, so that \(I_u(K)\le K-1-5\Lambda/6\).
+The margin \(\Lambda\) is independent of \(\varrho\).
+By continuity on the compact interval \(0\le \varrho\le1\), choose
+\(c>0\) sufficiently small in terms of \(\vartheta\), and then \(L\)
+large, so that \(I_\varrho(\Xi)\le \Xi-1-5\Lambda/6\).
 Since \(h_0\le50G/\eta\) tends uniformly to zero and
-\(\psi_u(K)\) stays bounded, the right side of the estimate for
-\(P h_0\) is at most \(K-1-2\Lambda/3\). But
-\(P h_0>K-1-\Lambda/3-h_0\), a contradiction. This proves \eqref{eq:14}.
+\(\psi_\varrho(\Xi)\) stays bounded, the right side of the estimate for
+\(p_{\max} h_0\) is at most \(\Xi-1-2\Lambda/3\). But
+\(p_{\max} h_0>\Xi-1-\Lambda/3-h_0\), a contradiction. This proves \eqref{eq:14}.
 
 \stephead{Accounting}
-On entry \(\Psi\le m_{\rm in}(\log L)^{O(1)}\). While \(t>T\), \(W(\lambda)\le(a/T)^B\), so
+On entry \(\Psi\le m_{\rm in}(\log L)^{O(1)}\). While \(t>T\), \(W(\lambda)\le(a/T)^\vartheta\), so
 \[
- m\le m_{\rm in}(\log L)^{O(1)}a_{\rm in}^B,\qquad
- \Psi\ge(T/a_{\rm in})^B .
+ m\le m_{\rm in}(\log L)^{O(1)}a_{\rm in}^\vartheta,\qquad
+ \Psi\ge(T/a_{\rm in})^\vartheta .
 \]
 Since \(\Psi\) decreases by a fixed factor and the ratio between
 its initial upper bound and this lower bound is polynomial in \(L\),
 \eqref{eq:14} gives \(O(\log L)\) transitions. The last step, even if its output gap is
-zero, gives the same cost bound up to a constant, since \(p\le K/h_0\) and
+zero, gives the same cost bound up to a constant, since \(p\le \Xi/h_0\) and
 \eqref{eq:6}--\eqref{eq:9} give \(m_X,m_Y\ll m\). In this part \((1-2G)a\le a'\le a\) on
 every step by
 \eqref{eq:9} and \eqref{eq:12}. Hence after any prefix it retains a fraction \(1-O(G\log
@@ -582,59 +584,59 @@ there is a regular \(C\) of rank at most \(d+O_{B_0,\eta_0}(m(1+a))\) and radius
 \end{lemma}
 
 \begin{proof}
-Put \(T=e^{B_0}\), \(\phi=\min(\beta g/T,1)\), \(F(z)=\mathbb E_x g(x)\phi(x+z)\). Then
+Put \(T_{\rm cut}=e^{B_0}\), \(\phi=\min(\beta g/T_{\rm cut},1)\), \(\Phi(z)=\mathbb E_x g(x)\phi(x+z)\). Then
 \[
- Q\le T/(1-\eta_0),\quad F(0)\ge(1-\eta_0)Q/T,\quad
- \mathbb E\phi\le\beta/T,\quad \|\phi\|_2^2\le\beta Q/T^2.
+ Q\le T_{\rm cut}/(1-\eta_0),\quad \Phi(0)\ge(1-\eta_0)Q/T_{\rm cut},\quad
+ \mathbb E\phi\le\beta/T_{\rm cut},\quad \|\phi\|_2^2\le\beta Q/T_{\rm cut}^2.
 \]
-Fix \(\xi=\eta_0/(4T)\), and an integer \(k\) sufficiently large depending on these
-fixed parameters. We claim that for \(Z\prec_\omega V\) there is a nonempty \(U\subset
-Z\) with
+Fix \(\xi_{\rm ap}=\eta_0/(4T_{\rm cut})\), and an integer \(k\) sufficiently large depending on these
+fixed parameters. We claim that for \(V_{\diamond}\prec_\omega V\) there is a nonempty \(\mathcal{U}\subset
+V_{\diamond}\) with
 \[
- \log(2|Z|/|U|)\ll_{B_0,\eta_0}m(1+a),\qquad
- |F(z)-F(0)|\le\xi\quad (z\in kU-kU).
+ \log(2|V_{\diamond}|/|\mathcal{U}|)\ll_{B_0,\eta_0}m(1+a),\qquad
+ |\Phi(z)-\Phi(0)|\le\xi_{\rm ap}\quad (z\in k\mathcal{U}-k\mathcal{U}).
 \]
-Here \(kU\) denotes the \(k\)-fold sumset.
+Here \(k\mathcal{U}\) denotes the \(k\)-fold sumset.
 
-Choose an even \(p\asymp1+a,\ p\ge a\), and average \(\phi(x+u_i)\) over \(\ell\)
-independent draws from \(q\). Write \(P_{\mathbf u}\) for the resulting function and
-\(P\) for its expectation. Then
+Choose an even \(p\asymp1+a,\ p\ge a\), and average \(\phi(x+y_i)\) over \(\ell\)
+independent draws from \(q\). Write \(\mathcal{P}_{\mathbf y}\) for the resulting function and
+\(\mathcal{P}\) for its expectation. Then
 \[
- \mathbb E_{\mathbf u}\|P_{\mathbf u}-P\|_p^p\le (C\sqrt{p/\ell})^p\mathbb E\phi .
+ \mathbb E_{\mathbf y}\|\mathcal{P}_{\mathbf y}-\mathcal{P}\|_p^p\le (C_{\rm av}\sqrt{p/\ell})^p\mathbb E\phi .
 \]
-Indeed Jensen allows replacement of \(P\) by an independent sample average. Exchange the
+Indeed Jensen allows replacement of \(\mathcal{P}\) by an independent sample average. Exchange the
 two draws at each coordinate with probability \(1/2\), introducing independent signs on
 the differences \(b_i\). Pairing indices in the even moment bounds the signed moment by
 \(p^{p/2}(\sum b_i^2)^{p/2}\). This last power is bounded by \(\ell^{p/2-1}\sum b_i^2\),
 whose spatial mean is at most \(2\ell^{p/2}\mathbb E\phi\). Divide by \(\ell^p\).
 
-For \(\ell=\lceil C'k^2\xi^{-2}p\rceil\) with \(C'\) large, at least half the samples
-have error at most \(\xi(\mathbb E\phi)^{1/p}/(2ke)\). This gives at least
-\((|V|e^{-m})^\ell/2\) good tuples. Map each pair of a good tuple and \(z\in Z\) to
-\((u_i+z)_i\). All entries lie in \(V_{1+(j+1)\omega}\) of size at most \(2|V|\). The
-largest fibre yields a set \(U\) of distinct \(z\)'s of size at least
-\(|Z|(e^{-m}/2)^\ell/2\). On this fibre \(P_{\mathbf u}(\cdot+z)\) is independent of
-\(z\), so differences in \(U-U\) shift \(P\) by at most twice the indicated error in
+For \(\ell=\lceil C_{\rm sam}k^2\xi_{\rm ap}^{-2}p\rceil\) with \(C_{\rm sam}\) large, at least half the samples
+have error at most \(\xi_{\rm ap}(\mathbb E\phi)^{1/p}/(2ke)\). This gives at least
+\((|V|e^{-m})^\ell/2\) good tuples. Map each pair of a good tuple and \(z\in V_{\diamond}\) to
+\((y_i+z)_i\). All entries lie in \(V_{1+(\iota+1)\omega}\) of size at most \(2|V|\). The
+largest fibre yields a set \(\mathcal{U}\) of distinct \(z\)'s of size at least
+\(|V_{\diamond}|(e^{-m}/2)^\ell/2\). On this fibre \(\mathcal{P}_{\mathbf y}(\cdot+z)\) is independent of
+\(z\), so differences in \(\mathcal{U}-\mathcal{U}\) shift \(\mathcal{P}\) by at most twice the indicated error in
 \(L^p\). Sum \(k\) shifts and use H\"older with \(\|f\|_{p/(p-1)}\le(e^a/\beta)^{1/p}\)
-in \(F(z)=\mathbb E_x f(x)P(x+z)\). This proves the claim.
+in \(\Phi(z)=\mathbb E_x f(x)\mathcal{P}(x+z)\). This proves the claim.
 
-Put \(W=(\mu_U\circ\mu_U)^{*k}\). Apply Lemma~\ref{lem:local} on \(Z\) to \(\mu_U\) with
-point cost \(1+\log(|Z|/|U|)\),
+Put \(\Omega=(\mu_{\mathcal{U}}\circ\mu_{\mathcal{U}})^{*k}\). Apply Lemma~\ref{lem:local} on \(V_{\diamond}\) to \(\mu_{\mathcal{U}}\) with
+point cost \(1+\log(|V_{\diamond}|/|\mathcal{U}|)\),
 at threshold \(1/2\) with error \(\nu>0\). Since \(\sum|\widehat
-F|\le\|g\|_2\|\phi\|_2\le Q/T\), the resulting regular \(C\) gives
+\Phi|\le\|g\|_2\|\phi\|_2\le Q/T_{\rm cut}\), the resulting regular \(C\) gives
 \[
- \big|\mathbb E_{w\sim W,z\sim\mu_C}(F(w+z)-F(w))\big|
- \le(\nu+2\cdot4^{-k})Q/T\le\xi
+ \big|\mathbb E_{w\sim \Omega,z\sim\mu_C}(\Phi(w+z)-\Phi(w))\big|
+ \le(\nu+2\cdot4^{-k})Q/T_{\rm cut}\le\xi_{\rm ap}
 \]
-by choosing \(k\) large and \(\nu\) small. Here \(\widehat W=|\widehat{\mu_U}|^{2k}\),
+by choosing \(k\) large and \(\nu\) small. Here \(\widehat \Omega=|\widehat{\mu_{\mathcal{U}}}|^{2k}\),
 so the
 frequencies outside the selected spectrum cost at most \(2\cdot4^{-k}\)
-times the Fourier \(\ell^1\) norm of \(F\).
-Since \(W\) is supported on \(kU-kU\), the total loss from \(F(0)\)
-to the average of \(F(w+z)\) is at most \(2\xi\le\eta_0Q/T\).
+times the Fourier \(\ell^1\) norm of \(\Phi\).
+Since \(\Omega\) is supported on \(k\mathcal{U}-k\mathcal{U}\), the total loss from \(\Phi(0)\)
+to the average of \(\Phi(w+z)\) is at most \(2\xi_{\rm ap}\le\eta_0Q/T_{\rm cut}\).
 Thus
 \[
- (1-2\eta_0)Q/T\le\mathbb E\phi(g*\mu_C*W)
+ (1-2\eta_0)Q/T_{\rm cut}\le\mathbb E\phi(g*\mu_C*\Omega)
  \le \|\phi\|_2\|g*\mu_C\|_2.
 \]
 This proves \eqref{eq:16} and the costs follow from Lemma~\ref{lem:local}.
@@ -645,7 +647,7 @@ This proves \eqref{eq:16} and the costs follow from Lemma~\ref{lem:local}.
 \begin{proposition}\label{prop:increment}
 Fix \(0<\tau<1/10\) and \(C_0\ge1\). Let \(L\) be sufficiently large, \(f_0,q_0\)
 densities, \(V\) a regular rank \(d\) Bohr set, and \(0<\beta\le1\). Suppose \(q_0\)
-satisfies \eqref{eq:5} at \(V\) with \(j=0,\ m=C_0 L^2\), and
+satisfies \eqref{eq:5} at \(V\) with \(\iota=0,\ m=C_0 L^2\), and
 \begin{equation}\label{eq:17}
  \beta f_0\le e^L,\qquad \beta\|f_0*q_0\|_2^2\ge1+2^{-7}.
 \end{equation}
@@ -690,10 +692,10 @@ Every auxiliary \(C\) used to lower a cap will have
 \end{equation}
 Test whether \(\log(\beta\|f_0*\mu_C\|_\infty)\ge a_{j+1}\). If so, \eqref{eq:18} holds
 with \(R=a_{j+1}\), since \(a_j/a_{j+1}\le L^\tau\) and \eqref{eq:20} holds. If the test
-fails then for every probability density \(K'\), including
+fails then for every probability density \(\theta\), including
 the point mass at zero,
 \[
- \beta\|f_0*K'*\mu_C\|_\infty
+ \beta\|f_0*\theta*\mu_C\|_\infty
  \le \beta\|f_0*\mu_C\|_\infty <e^{a_{j+1}}.
 \]
 Thus the new cap holds after convolving \(f\), or any earlier
@@ -724,7 +726,7 @@ distinguish the cases by \(s=v/b\), which satisfies \(0<s\le2\).
 
 Suppose \(s\ge s_0\).
 
-Use Lemma~\ref{lem:sift} on \(f,h\), with \(u=\log H,\ p=\lceil 100m/(s_0 b)\rceil\).
+Use Lemma~\ref{lem:sift} on \(f,h\), with \(a_h=\log H,\ p=\lceil 100m/(s_0 b)\rceil\).
 From \eqref{eq:6}--\eqref{eq:9},
 \begin{equation}\label{eq:22}
  m_X\ll_{s_0} ma/b,\quad m_Y\le C_{s_0}m,\qquad
@@ -739,22 +741,22 @@ Let \(v_Y=\log(\beta\|f*Y\|_2^2)\). If \(v_Y\ge K b\), take \(q'=Y\) at the same
 
 Suppose \(v_Y<K b\). Use the subdensities
 \[
- F=\min(f*Y,e^{(K+10)b}/\beta),\qquad U=h/D\le f*q.
+ F=\min(f*Y,e^{(K+10)b}/\beta),\qquad \widetilde{h}=h/D\le f*q.
 \]
 The second moment bound gives
 \[
  \mathbb E(f*Y-F)\le\beta e^{-(K+10)b}\|f*Y\|_2^2\le e^{-10b}.
 \]
-Since \(\beta\|U*X\|_\infty\le\beta\|U\|_\infty\le e^b\),
+Since \(\beta\|\widetilde{h}*X\|_\infty\le\beta\|\widetilde{h}\|_\infty\le e^b\),
 clipping reduces the pairing in \eqref{eq:22} by at most
 \(e^{-9b}\). Thus
 \begin{equation}\label{eq:23}
- \beta\mathbb E F(U*X)\ge e^{s_0 b/2}.
+ \beta\mathbb E F(\widetilde{h}*X)\ge e^{s_0 b/2}.
 \end{equation}
-Apply Lemma~\ref{lem:sift} again, now to \(U,F\) in this order and input \(X\) on its
-regular host \(V_*\), with budget \(M_1=\max(m,m_X)\ll ma/b\), target log \(s_0 b/2\),
-and moment \(\lceil 100 M_1/(s_0 b)\rceil\). By \eqref{eq:6}--\eqref{eq:8} and
-Cauchy--Schwarz, for one of \(Z=U,F\) there is a density \(q_1\) with
+Apply Lemma~\ref{lem:sift} again, now to \(\widetilde{h},F\) in this order and input \(X\) on its
+regular host \(V_*\), with budget \(m_{\rm aux}=\max(m,m_X)\ll ma/b\), target log \(s_0 b/2\),
+and moment \(\lceil 100 m_{\rm aux}/(s_0 b)\rceil\). By \eqref{eq:6}--\eqref{eq:8} and
+Cauchy--Schwarz, for one of \(Z=\widetilde{h},F\) there is a density \(q_1\) with
 \[
  \log(\beta\|Z*q_1\|_2^2)\ge s_0 b/3,\qquad m_1\ll_{s_0,K} ma/b.
 \]
@@ -769,8 +771,8 @@ this cap, the same \(\tau\), and
  \operatorname{rk}(C)-d\ll (ma/b)b^{1+\tau}L^\tau\le ma L^{2\tau}.
 \]
 The radius cost includes at most two preliminary regular dilations, so \eqref{eq:21}
-holds. If the cap test fails, use \(f'=f*\mu_C\) and \(q'=q\) when \(Z=U\), or \(q'=Y\)
-when \(Z=F\). These choices work by the pointwise inequalities \(U\le f*q,\ F\le f*Y\).
+holds. If the cap test fails, use \(f'=f*\mu_C\) and \(q'=q\) when \(Z=\widetilde{h}\), or \(q'=Y\)
+when \(Z=F\). These choices work by the pointwise inequalities \(\widetilde{h}\le f*q,\ F\le f*Y\).
 In either case the new log energy is at least \(s_0 b/4\ge v_*\) and at least \(s_0
 v/8\), while the budget increases by at most a fixed factor. This completes the
 reduction in this case.
@@ -864,136 +866,141 @@ proves \eqref{eq:18}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 We derive the precise input \eqref{eq:17} using a version of the argument of
-\cite[Lemmas 4.3, 4.4 and 4.6]{R}. Write \(c=2^{-13}/100,\ \sigma=100c=2^{-13}\). Let
+\cite[Lemmas 4.3, 4.4 and 4.6]{R}. Write \(c_{\rm loc}=2^{-13}/100,\ \sigma=100c_{\rm loc}=2^{-13}\). Let
 \(A\) be a nonempty subset of a regular Bohr set \(B\) of rank \(d\ge1\) and radius
 \(r\), with \(\alpha=|A|/|B|\). Fix \(L\ge 3+\log(2/\alpha)\) sufficiently large. Choose
-\(H\prec_{c/d} B,\ J\prec_{c/(2d)}H\). Both \(\beta_B(\mu_A*\mu_H)\) and
-\(\beta_B(\mu_A*\mu_J)\) are supported on \(B_{1+c/d}\) and have mean at least
+\(B_{\rm end}\prec_{c_{\rm loc}/d} B,\ B_{\rm mid}\prec_{c_{\rm loc}/(2d)}B_{\rm end}\). Both \(\beta_B(\mu_A*\mu_{B_{\rm end}})\) and
+\(\beta_B(\mu_A*\mu_{B_{\rm mid}})\) are supported on \(B_{1+c_{\rm loc}/d}\) and have mean at least
 \(1-\sigma\) on that set. Each is the density on a translate of the corresponding host
 divided by \(\alpha\). If one takes a value at least \(1+2\sigma\), we have a density
 gain with unchanged rank. Otherwise at a point where their sum is at least
 \(2-2\sigma\), each is at least \(1-4\sigma\). Translate \(A\) accordingly to \(A^+\),
 and write
 \[
- P=A^+\cap H,\quad \lambda=|P|/|H|,\quad \beta=\beta_H,\quad
- U=2\cdot J,\quad C_{\rm mid}=2\cdot(A^+\cap J),\quad \gamma=|C_{\rm mid}|/|U|.
+ \begin{gathered}
+ P=A^+\cap B_{\rm end},\quad \alpha_P=|P|/|B_{\rm end}|,\quad \beta=\beta_{B_{\rm end}},\\
+ B_{\rm dbl}=2\cdot B_{\rm mid},\quad C_{\rm mid}=2\cdot(A^+\cap B_{\rm mid}),\quad \gamma=|C_{\rm mid}|/|B_{\rm dbl}|.
+ \end{gathered}
 \]
-Then \(\lambda,\gamma\ge(1-4\sigma)\alpha\) and \(U_t=2\cdot J_t\subset H_{tc/d}\) for
+Then \(\alpha_P,\gamma\ge(1-4\sigma)\alpha\) and \((B_{\rm dbl})_t=2\cdot (B_{\rm mid})_t\subset (B_{\rm end})_{tc_{\rm loc}/d}\) for
 \(t>0\).
-The latter follows from \(J_t\subset H_{tc/(2d)}\) by addition. If
+The latter follows from \((B_{\rm mid})_t\subset (B_{\rm end})_{tc_{\rm loc}/(2d)}\) by addition. If
 \[
  \beta\mathbb E(\mu_P*\mu_P)\mu_{C_{\rm mid}}\ge1/2 ,
 \]
 counting ordered endpoints in \(P\) gives at least
 \begin{equation}\label{eq:26}
- M^2\beta_H\beta_J\lambda^2\gamma/2\ge\alpha^3 M^2\beta_H\beta_J/4
+ M^2\beta_{B_{\rm end}}\beta_{B_{\rm mid}}\alpha_P^2\gamma/2\ge\alpha^3 M^2\beta_{B_{\rm end}}\beta_{B_{\rm mid}}/4
 \end{equation}
 ordered solutions \(x+z=2y\) in \(A\).
 Indeed the average on the left of the test is the number of pairs
 \(x,z\in P\) with \(x+z\in C_{\rm mid}\), multiplied by
-\(|H|/(|P|^2|C_{\rm mid}|)\). Each pair gives a unique midpoint.
+\(|B_{\rm end}|/(|P|^2|C_{\rm mid}|)\). Each pair gives a unique midpoint.
 
 Suppose this test fails. Put
-\(H_0=H_{1+c/d},\ F=\mu_P-\mu_{H_0},\ D=\beta(\mu_P\circ\mu_P),\ q_*=\beta/\beta_{H_0}\ge1-\sigma\).
-For \(x\in H_{c/d}\) both cross terms in the convolution and the correlation of \(F\)
-are \(1/\beta_{H_0}\) before subtraction. The self-convolution of \(\mu_{H_0}\) lies
-between \(\beta/\beta_{H_0}^2\) and \(1/\beta_{H_0}\) there by containment of \(H\pm x\)
-in \(H_0\). Thus
+\(B_{\rm end}^+=(B_{\rm end})_{1+c_{\rm loc}/d},\ F_P=\mu_P-\mu_{B_{\rm end}^+},\ \mathcal{D}=\beta(\mu_P\circ\mu_P),\ \kappa_{\rm vol}=\beta/\beta_{B_{\rm end}^+}\ge1-\sigma\).
+For \(x\in (B_{\rm end})_{c_{\rm loc}/d}\) both cross terms in the convolution and the correlation of \(F_P\)
+are \(1/\beta_{B_{\rm end}^+}\) before subtraction. The self-convolution of \(\mu_{B_{\rm end}^+}\) lies
+between \(\beta/\beta_{B_{\rm end}^+}^2\) and \(1/\beta_{B_{\rm end}^+}\) there by containment of \(B_{\rm end}\pm x\)
+in \(B_{\rm end}^+\). Thus
 \begin{equation}\label{eq:27}
- \beta F*F\le\beta\mu_P*\mu_P-q_*,\qquad
- D+(1-q_*)^2\le 1+\beta F\circ F\le D+1-q_* .
+ \beta F_P*F_P\le\beta\mu_P*\mu_P-\kappa_{\rm vol},\qquad
+ \mathcal{D}+(1-\kappa_{\rm vol})^2\le 1+\beta F_P\circ F_P\le \mathcal{D}+1-\kappa_{\rm vol} .
 \end{equation}
 Choose an even \(p\ge4,\ p=O(L)\) with \(\gamma^{-1/p}\le3/2\). The failed count test
 and H\"older yield
 \[
- (\mathbb E\mu_U|\beta F*F|^p)^{1/p}\ge(1/2-\sigma)2/3 .
+ (\mathbb E\mu_{B_{\rm dbl}}|\beta F_P*F_P|^p)^{1/p}\ge(1/2-\sigma)2/3 .
 \]
-Choose \(V\prec_{c/d}U\). The density \(\rho=\mu_V\circ\mu_V\) has nonnegative transform
-and support in \(U_{2c/d}\subset H_{c/d}\), so \eqref{eq:27}
+Choose \(V\prec_{c_{\rm loc}/d}B_{\rm dbl}\). The density \(\rho=\mu_V\circ\mu_V\) has nonnegative transform
+and support in \((B_{\rm dbl})_{2c_{\rm loc}/d}\subset (B_{\rm end})_{c_{\rm loc}/d}\), so \eqref{eq:27}
 holds throughout that support. Inclusion and regularity give
-\(\mu_U\le2\mu_{U_{1+2c/d}}*\rho\). For any translate \(\rho_y=\rho(\cdot-y)\), Fourier
+\(\mu_{B_{\rm dbl}}\le2\mu_{(B_{\rm dbl})_{1+2c_{\rm loc}/d}}*\rho\). For any translate \(\rho_y=\rho(\cdot-y)\), Fourier
 expansion and taking absolute values yield
 \[
- \mathbb E\rho_y(\beta F*F)^p\le\mathbb E\rho(\beta F\circ F)^p .
+ \mathbb E\rho_y(\beta F_P*F_P)^p\le\mathbb E\rho(\beta F_P\circ F_P)^p .
 \]
-Each Fourier square of \(F\) is thereby replaced by its modulus squared and the phase
+Each Fourier square of \(F_P\) is thereby replaced by its modulus squared and the phase
 from translation is removed. Consequently
 \[
- (\mathbb E\rho(\beta F\circ F)^p)^{1/p}
+ (\mathbb E\rho(\beta F_P\circ F_P)^p)^{1/p}
  \ge 2^{-1/p}(1/2-\sigma)2/3>1/4 .
 \]
-All integer moments of \(\beta F\circ F\) under \(\rho\) are nonnegative by Fourier
-positivity. In the expansion of the moment of order \(6p\) of \(1+\beta F\circ F\) we
+All integer moments of \(\beta F_P\circ F_P\) under \(\rho\) are nonnegative by Fourier
+positivity. In the expansion of the moment of order \(6p\) of \(1+\beta F_P\circ F_P\) we
 may keep the term of degree \(p\), giving at least \(\binom{6p}{p}4^{-p}\ge(6/4)^p\). By
-\eqref{eq:27} we have \(0\le1+\beta F\circ F\le D+\sigma\)
+\eqref{eq:27} we have \(0\le1+\beta F_P\circ F_P\le \mathcal{D}+\sigma\)
 on the support of \(\rho\). The triangle inequality and
 \((6/4)^{1/6}>1+2^{-4}\) now show that the \(6p\)-moment norm
-of \(D\) under \(\rho\) is at least \(1+2^{-5}\).
+of \(\mathcal{D}\) under \(\rho\) is at least \(1+2^{-5}\).
 
-Take \(\ell=\max(6p,1024)\) and \(s=(\mathbb E\rho D^\ell)^{1/\ell}\). Intersect \(V\)
-with \(\ell\) independent uniform translates of \(P\), obtaining \(X\) of relative size
-\(u\) in \(V\). A pair \(x,y\in V\) survives one shift with probability \(\beta\lambda^2
-D(y-x)\). Thus \(\mathbb E u=(\beta\lambda)^\ell,\ \mathbb E u^2=(\beta\lambda^2
-s)^\ell\). Under weighting by \(u^2/\mathbb E u^2\), the expectation of \(1/u\) is at
-most \((\lambda s)^{-\ell}\), and the expected fraction of pairs in \(X\) with
-\(D(y-x)<(1-2^{-7})s\) is at most \((1-2^{-7})^\ell\). Choose an outcome for which both
+Take \(\ell=\max(6p,1024)\) and \(s_{\rm mom}=(\mathbb E\rho \mathcal{D}^\ell)^{1/\ell}\). Intersect \(V\)
+with \(\ell\) independent uniform translates of \(P\), obtaining \(\mathcal{X}\) of relative size
+\(\upsilon\) in \(V\). A pair \(x,y\in V\) survives one shift with probability \(\beta\alpha_P^2
+\mathcal{D}(y-x)\). Thus \(\mathbb E \upsilon=(\beta\alpha_P)^\ell,\ \mathbb E \upsilon^2=(\beta\alpha_P^2
+s_{\rm mom})^\ell\). Under weighting by \(\upsilon^2/\mathbb E \upsilon^2\), the expectation of \(1/\upsilon\) is at
+most \((\alpha_P s_{\rm mom})^{-\ell}\), and the expected fraction of pairs in \(\mathcal{X}\) with
+\(\mathcal{D}(y-x)<(1-2^{-7})s_{\rm mom}\) is at most \((1-2^{-7})^\ell\). Choose an outcome for which both
 quantities are at most four times these bounds. As \(4(1-2^{-7})^{1024}<2^{-7}\),
 \[
- \log(|V|/|X|)\ll L^2,\qquad
- \beta\|\mu_P*\mu_X\|_2^2=\mathbb E_{x,y\in X}D(y-x)
+ \log(|V|/|\mathcal{X}|)\ll L^2,\qquad
+ \beta\|\mu_P*\mu_{\mathcal{X}}\|_2^2=\mathbb E_{x,y\in \mathcal{X}}\mathcal{D}(y-x)
  \ge(1-2^{-7})^2(1+2^{-5})>1+2^{-7}.
 \]
-This proves \eqref{eq:17} for \(f_0=\mu_P,\ q_0=\mu_X\), since \(1/\lambda\le e^L\). In
+This proves \eqref{eq:17} for \(f_0=\mu_P,\ q_0=\mu_{\mathcal{X}}\), since \(1/\alpha_P\le e^L\). In
 particular the bound on the first
-quantity follows from \(\log(1/u)\le\log4+\ell\log(1/\lambda)\), so
+quantity follows from \(\log(1/\upsilon)\le\log4+\ell\log(1/\alpha_P)\), so
 the constant \(C_0\) in Proposition~\ref{prop:increment} can be
 chosen absolutely.
 
 Apply Proposition~\ref{prop:increment}. The maximal relative density of a translate of
-\(P\) on the output \(C\) equals \(\lambda\beta\|\mu_P*\mu_C\|_\infty\), so the log gain
+\(P\) on the output \(C\) equals \(\alpha_P\beta\|\mu_P*\mu_C\|_\infty\), so the log gain
 over \(\alpha\) is at least \(R+\log(1-2^{-11})\ge R/3\). Including the elementary gain
-at the start, we obtain either \eqref{eq:26} or an increment of log size \(g\) bounded
+at the start, we obtain either \eqref{eq:26} or an increment of log size \(\mathfrak{g}\) bounded
 below by a positive absolute constant, with
 \begin{equation}\label{eq:28}
- \Delta d\ll_\tau gL^{2+4\tau},\qquad
+ \Delta d\ll_\tau \mathfrak{g}L^{2+4\tau},\qquad
  \log(r/r_{\rm new})\ll_\tau\log L\log(2dL).
 \end{equation}
 
 \stephead{Passage to the interval}
-Take a nonempty progression-free \(A_0\subset[N]\) and embed it in the odd
+Take a nonempty progression-free \(A_{\rm init}\subset[N]\) and embed it in the odd
 cyclic group of order \(M=2N+1\). For \(x,y,z\in[N]\) we have
 \(|x+z-2y|\le 2N-2<M\). Hence a solution in the group coming
 from this interval is an integer solution. Start with the whole group, using the trivial
 character and radius one. Fix \(L=\max(L_0,3+\log(2/\alpha_0))\), where
-\(\alpha_0=|A_0|/M\) and \(L_0\) is the threshold needed above. At each increment
+\(\alpha_0=|A_{\rm init}|/M\) and \(L_0\) is the threshold needed above. At each increment
 replace the set by its translate restricted to the new host. The relative densities
 increase, so the same \(L\) remains admissible. All sets are contained in translates of
-\(A_0\). The hosts need not be nested.
+\(A_{\rm init}\). The hosts need not be nested.
 
 The log gains sum to at most \(L\). By \eqref{eq:28} there are \(O(L)\) steps, all ranks
 are \(O_\tau(L^{3+4\tau})\), and all log inverse radii are \(O_\tau(L(\log L)^2)\). The
 terminal count \eqref{eq:26} consists only of diagonal solutions and is at most
-\(\alpha_0 M\). Both inner radii there are at least \((c/(4d))^2 r\), so \eqref{eq:2} gives
+\(\alpha_0 M\). Both inner radii there are at least \((c_{\rm loc}/(4d))^2 r\), so \eqref{eq:2} gives
 \[
  \log M\le\log4+2\log(1/\alpha_0)+
- 2d\log\bigl(8(4d/c)^2/r\bigr)\ll_\tau L^{4+4\tau}(\log L)^2 .
+ 2d\log\bigl(8(4d/c_{\rm loc})^2/r\bigr)\ll_\tau L^{4+4\tau}(\log L)^2 .
 \]
 Choose \(0<\tau<1/10\) such that
 \(1/(4+5\tau)>1/4-\epsilon\). The last bound forces
 \(L\to\infty\) with \(N\), so eventually \(L=3+\log(2/\alpha_0)\)
 and \((\log L)^2\le L^\tau\). We conclude that
 \[
- \log(N/|A_0|)=L-3-\log(2M/N)
+ \log(N/|A_{\rm init}|)=L-3-\log(2M/N)
       \gg_\epsilon(\log N)^{1/(4+5\tau)},
 \]
 since \(M/N\le3\). This proves \eqref{eq:1}.
 \end{proof}
 
 \section*{AI assistance and verification}
-The author credits \textbf{6.3 Astra} and \textbf{Fable 5.2} as AI
-research assistants. AI assistance in this project included developing
+The author credits \textbf{GPT-6.3 Astra} (OpenAI) and
+\textbf{Claude Fable 5.2} (Anthropic) as AI research assistants. AI assistance in this project included developing
 arguments, checking proposed proofs, preparing the text and writing
 small formal checks.
+
+\smallskip
+\noindent\textbf{[Author to insert responsibility sentence here.]}
 
 The accompanying files use Lean~4.33.1 to check the following deductions
 over an abstract linearly ordered commutative ring. Each file lists its
@@ -1013,10 +1020,10 @@ margin.
 \texttt{Iteration.lean} proves the existence of a state satisfying the
 terminal inequality of Section~\ref{sec:6} with the required cumulative
 bounds. It assumes the abstract alternative between that inequality and
-a local gain. If a gain \(g\) costs at most \(Ug\) in rank and \(V\) in
-log inverse radius, an initial rank \(D\), initial radius one and a gain
-budget \(L\) give a terminal bound with rank at most \(D+UL\) and log
-inverse radius at most \(nV\), provided that \(n\) times the minimum
+a local gain. If a gain \(\mathfrak{g}\) costs at most \(\mathtt{U}\mathfrak{g}\) in rank and \(\mathtt{V}\) in
+log inverse radius, an initial rank \(\mathtt{D}\), initial radius one and a gain
+budget \(L\) give a terminal bound with rank at most \(\mathtt{D}+\mathtt{U}L\) and log
+inverse radius at most \(n\mathtt{V}\), provided that \(n\) times the minimum
 gain exceeds \(L\).
 
 The analytic inputs, the Bohr set and Fourier arguments, the smoothing
@@ -1028,6 +1035,11 @@ complete Lean formalization in this work.
 \clearpage
 \begin{thebibliography}{BS2}
 \setlength{\itemsep}{.4em}
+\bibitem[Be]{Be}
+F.~A. Behrend, \emph{On sets of integers which contain no three terms in
+arithmetical progression}, Proc. Nat. Acad. Sci. U.S.A. \textbf{32} (1946),
+331--332. \href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+
 \bibitem[BS1]{BS1}
 T.~F. Bloom and O.~Sisask,
 \emph{The Kelley--Meka bounds for sets free of three-term arithmetic

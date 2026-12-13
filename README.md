@@ -53,4 +53,4 @@ sh lean/check.sh
 
 This is a research manuscript for review. The written proof has undergone model-assisted adversarial review. Human peer review and a complete Lean proof of Theorem 1 remain outstanding. The formal checks apply to specific deductions from stated assumptions.
 
-Zachary J. Lewis is the sole author. The author credits **6.3 Astra** and **Fable 5.2** as AI research assistants. AI tools helped develop the arguments, check proof steps, prepare the manuscript and write the partial formalization.
+Zachary J. Lewis is the sole author. The author credits **GPT-6.3 Astra** (OpenAI) and **Claude Fable 5.2** (Anthropic) as AI research assistants. AI tools helped develop the arguments, check proof steps, prepare the manuscript and write the partial formalization.
